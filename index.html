@@ -312,25 +312,26 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:22px 0 40px}
 .sec .b-row:nth-of-type(3){border-bottom:0}
 .sec .step button{width:36px;height:36px}
 .sec .b-extras{margin:12px 0 4px}
-/* paleta: vermelho + azul #002A5E */
-:root{--bg:#080b14;--s1:#0f1422;--s2:#161c2e;--line:#232b42;--mut:#9aa3b8;--blue:#002a5e;--blue2:#2f6fd0}
-body::before{background:radial-gradient(900px 520px at 16% -6%,#ff1f3d2e,transparent 70%),radial-gradient(900px 560px at 94% 6%,#002a5ecc,transparent 70%),radial-gradient(720px 520px at 4% 62%,#002a5e99,transparent 70%),radial-gradient(780px 520px at 98% 96%,#ff1f3d1f,transparent 70%)}
-.nav{background:#080b14cc}
-.links a:hover{background:#2f6fd01f}
-.tl{box-shadow:0 30px 80px -30px #002a5ecc}
+/* botões azuis, fundo preto e vermelho */
+:root{--blue:#002a5e;--blue2:#2f6fd0}
+.button.primary{background:var(--blue);border-color:var(--blue2);color:#fff}
+.button.primary:hover{background:#0a3f86;border-color:#5a95e6}
+.button:hover{border-color:var(--blue2)}
 .clip.main{background:#002a5ecc;border-color:#2f6fd0;color:#dbe8ff}
-.player{box-shadow:0 30px 80px -40px #002a5ecc}
-.button:hover{border-color:var(--blue2);background:#1b2338}
-.button.primary:hover{background:var(--red2);border-color:var(--red2)}
-.thumb-card:hover{border-color:#2f6fd0aa}
-.step button:hover{border-color:var(--blue2)}
-.sec .plan-card.custom{border-color:#2f6fd038;box-shadow:0 24px 60px -40px #002a5ecc}
-.cta-box{border:1px solid #2f6fd04d;background:radial-gradient(520px 220px at 18% 0%,#ff1f3d2e,transparent 70%),radial-gradient(560px 260px at 88% 100%,#002a5ed9,transparent 70%),var(--s1)}
+/* preços com desconto */
+.price-list .g{color:#3ddc84;font-style:normal}
+.price-list b small{font:500 13px "DM Sans",sans-serif;color:var(--mut);margin-left:6px;letter-spacing:0}
+.pv{display:flex;align-items:flex-start;gap:8px}
+.old{position:relative;display:inline-block;text-decoration:none;font:700 13px var(--disp);color:var(--red2);transform:translateY(-6px);padding:0 6px}
+.old svg{position:absolute;left:50%;top:50%;width:40px;height:16px;margin:-8px 0 0 -20px;overflow:visible;fill:none;stroke:var(--red2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* só a lista de preços */
+.sec .plans-grid,.sec .plans-grid:has(.prices){grid-template-columns:minmax(0,520px)}
+@media (min-width:900px){.sec .plans-grid{grid-template-columns:minmax(0,520px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="nav-in"><a class="brand" href="#top">Henriquix</a><div class="links"><a href="#video">Vídeo</a><a href="#shorts">Shorts</a><a href="#sobre">Sobre</a><a href="#planos">Planos</a><a href="#contato">Contato</a></div></div></nav>
+<nav class="nav"><div class="nav-in"><a class="brand" href="#top">Henriquix</a><div class="links"><a href="#video">Vídeo</a><a href="#shorts">Shorts</a><a href="#sobre">Sobre</a><a href="#planos">Preços</a><a href="#contato">Contato</a></div></div></nav>
 <header class="hero" id="top">
   <h1>Ideias extraordinárias merecem resultados à altura.</h1>
   <p class="lead">Criatividade, estratégia e qualidade para transformar seu projeto em algo que realmente se destaca.</p>
@@ -394,25 +395,14 @@ body::before{background:radial-gradient(900px 520px at 16% -6%,#ff1f3d2e,transpa
 
     <!-- PLANOS: PERSONALIZADO E AVULSO -->
     <section class="sec" id="planos">
-      <h2>Planos e preços</h2>
-      <p class="muted">Monte um plano do seu jeito. O valor é combinado conforme a quantidade, a complexidade e o prazo.</p>
+      <h2>Preços</h2>
+      <p class="muted">O valor final é combinado conforme a quantidade, a complexidade e o prazo.</p>
       <div class="plans-grid">
-          <article class="plan-card custom">
-            <h3>Monte o seu plano</h3>
-            <p class="muted">Escolha o que você precisa por mês e envie pelo WhatsApp para receber uma proposta sob medida.</p>
-            <div class="builder">
-              <div class="b-row"><span>Vídeos por mês</span><div class="step"><button type="button" aria-label="Diminuir vídeos" onclick="stepPlan('v',-1)">−</button><output id="n-v">0</output><button type="button" aria-label="Aumentar vídeos" onclick="stepPlan('v',1)">+</button></div></div>
-              <div class="b-row"><span>Shorts / Reels por mês</span><div class="step"><button type="button" aria-label="Diminuir shorts e reels" onclick="stepPlan('s',-1)">−</button><output id="n-s">0</output><button type="button" aria-label="Aumentar shorts e reels" onclick="stepPlan('s',1)">+</button></div></div>
-              <div class="b-row"><span>Thumbnails por mês</span><div class="step"><button type="button" aria-label="Diminuir thumbnails" onclick="stepPlan('t',-1)">−</button><output id="n-t">0</output><button type="button" aria-label="Aumentar thumbnails" onclick="stepPlan('t',1)">+</button></div></div>
-            </div>
-            <p class="plan-note" id="b-msg" aria-live="polite"></p>
-            <a class="button primary" href="#" target="_blank" rel="noopener" onclick="return sendPlan(event)">Enviar pelo WhatsApp</a>
-          </article>
           <article class="plan-card prices">
             <h3>Lista de preços</h3>
             <ul class="price-list">
-              <li><span>Shorts / Reels</span><b>R$ 75 cada</b></li>
-              <li><span>Thumbnail</span><b>R$ 25 cada</b></li>
+              <li><span>Shorts / Reels</span><div class="pv"><b><em class="g">R$ 74,99</em><small>cada</small></b><s class="old" title="Preço anterior">120<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 14 L39 2"/></svg></s></div></li>
+              <li><span>Thumbnail</span><div class="pv"><b><em class="g">R$ 24,99</em><small>cada</small></b><s class="old" title="Preço anterior">50<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M1 14 L39 2"/></svg></s></div></li>
               <li><span>Vídeo</span><b>Valor combinado conforme o projeto</b></li>
             </ul>
           </article>
